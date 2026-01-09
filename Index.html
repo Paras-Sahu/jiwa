@@ -1,0 +1,892 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigyansh Choice Center - Stationery & Gift Items</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-section p {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .header-contact {
+            text-align: right;
+        }
+
+        .header-contact p {
+            font-size: 0.9rem;
+            margin: 0.2rem 0;
+        }
+
+        nav {
+            background: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 600;
+            padding: 1.2rem 1.8rem;
+            display: block;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2a5298, #7e22ce);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: #7e22ce;
+            background: rgba(126, 34, 206, 0.05);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.9), rgba(126, 34, 206, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-alt {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2a5298, #7e22ce);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(126, 34, 206, 0.3);
+            border-color: #7e22ce;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .category-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-info h3 {
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #7e22ce;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(126, 34, 206, 0.4);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+        }
+
+        .feature-text h4 {
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            color: #7e22ce;
+        }
+
+        .feedback-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feedback-form h3 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #7e22ce;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #7e22ce;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: #7e22ce;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .header-contact {
+                text-align: center;
+                margin-top: 1rem;
+            }
+
+            .logo-section h1 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                padding: 1rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>🎓 Jigyansh Choice Center</h1>
+                    <p>Your One-Stop Shop for Stationery & Gifts</p>
+                </div>
+                <div class="header-contact">
+                    <p>📞 +91 98765 43210</p>
+                    <p>⏰ Mon-Sat: 9:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">🏠 Home</a></li>
+                <li><a href="#about">ℹ️ About Us</a></li>
+                <li><a href="#categories">📂 Categories</a></li>
+                <li><a href="#products">🛍️ Products</a></li>
+                <li><a href="#services">⚙️ Services</a></li>
+                <li><a href="#contact">📞 Contact Us</a></li>
+                <li><a href="#feedback">💬 Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Welcome to Jigyansh Choice Center</h2>
+            <p>Premium Quality Stationery & Thoughtful Gift Items for Every Occasion</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="location.href='#products'">Shop Now</button>
+                <button class="btn-secondary" onclick="location.href='#about'">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Jigyansh Choice Center</h2>
+            <p class="section-subtitle">Your Trusted Partner for Quality Stationery & Gifts Since Years</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>Jigyansh Choice Center is a premier destination for students, professionals, and gift seekers. We pride ourselves on offering an extensive range of high-quality stationery products and unique gift items that cater to all your needs.</p>
+                    <p>Whether you're a student preparing for exams, a professional looking for office supplies, or someone searching for the perfect gift, we have everything you need under one roof. Our commitment to quality, affordability, and customer satisfaction has made us a trusted name in the community.</p>
+                    <p>We carefully curate our product selection to ensure that every item meets our high standards of quality and value. From everyday essentials to special occasion gifts, Jigyansh Choice Center is your go-to destination.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <div class="feature-text">
+                            <h4>Premium Quality</h4>
+                            <p>We source only the best products from trusted brands</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div class="feature-text">
+                            <h4>Affordable Prices</h4>
+                            <p>Competitive pricing without compromising on quality</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚀</div>
+                        <div class="feature-text">
+                            <h4>Wide Selection</h4>
+                            <p>Extensive range of products for all your needs</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-text">
+                            <h4>Customer First</h4>
+                            <p>Dedicated support and personalized service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="categories">
+        <div class="container">
+            <h2 class="section-title">Our Product Categories</h2>
+            <p class="section-subtitle">Explore Our Wide Range of Products</p>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">📚</div>
+                    <h3>Books & Notebooks</h3>
+                    <p>Comprehensive collection of notebooks, registers, diaries, and study materials for students of all levels</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">✏️</div>
+                    <h3>Writing Instruments</h3>
+                    <p>Premium pens, pencils, markers, highlighters, and fountain pens from top brands</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📐</div>
+                    <h3>Geometry & Math Tools</h3>
+                    <p>Complete range of compass sets, protractors, rulers, calculators, and drawing instruments</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>Art & Craft Supplies</h3>
+                    <p>Colors, sketch pens, drawing books, chart papers, and creative craft materials</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎁</div>
+                    <h3>Gift Items</h3>
+                    <p>Thoughtful gifts for birthdays, anniversaries, festivals, and special occasions</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💼</div>
+                    <h3>Office Supplies</h3>
+                    <p>Professional stationery including files, folders, staplers, and desk organizers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Best Sellers & New Arrivals</p>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        📓
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Notebook Set</h3>
+                        <p>Pack of 6 quality notebooks with 200 ruled pages each, perfect for students and professionals</p>
+                        <div class="price">₹350</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🖊️</div>
+                    <div class="product-info">
+                        <h3>Blue Gel Pen Pack</h3>
+                        <p>Pack of 10 smooth writing blue gel pens with comfortable grip</p>
+                        <div class="price">₹120</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        📐
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Geometry Box</h3>
+                        <p>Complete set with compass, protractor, rulers, divider, and pencil in metal case</p>
+                        <div class="price">₹280</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">✏️</div>
+                    <div class="product-info">
+                        <h3>HB Pencil Set</h3>
+                        <p>Pack of 12 premium HB pencils with 2 erasers and sharpener</p>
+                        <div class="price">₹95</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        🎨
+                        <span class="product-badge">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Color Pencil Set - 48 Shades</h3>
+                        <p>Premium quality 48 vibrant colors in wooden box, ideal for artists</p>
+                        <div class="price">₹450</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎁</div>
+                    <div class="product-info">
+                        <h3>Executive Gift Hamper</h3>
+                        <p>Premium stationery gift set with pen, diary, and accessories in elegant packaging</p>
+                        <div class="price">₹899</div>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We Go Beyond Just Selling Products</p>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">🎁</div>
+                    <h3>Gift Wrapping</h3>
+                    <p>Professional gift wrapping services available for all occasions at minimal charges</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📦</div>
+                    <h3>Bulk Orders</h3>
+                    <p>Special discounts on bulk orders for schools, colleges, and coaching institutes</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home Delivery</h3>
+                    <p>Free home delivery on orders above ₹500 within city limits</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎯</div>
+                    <h3>Custom Orders</h3>
+                    <p>We can arrange specific products as per your requirements with advance notice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">We'd Love to Hear From You</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <strong>Address</strong><br>
+                            Shop No. 15, Main Market Road<br>
+                            City Center, Mumbai - 400001
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +91 98765 43210<br>
+                            +91 87654 32109
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@jigyanshchoice.com<br>
+                            support@jigyanshchoice.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">⏰</div>
+                        <div>
+                            <strong>Working Hours</strong><br>
+                            Monday - Saturday: 9:00 AM - 8:00 PM<br>
+                            Sunday: 10:00 AM - 6:00 PM
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <div class="social-icon">📘</div>
+                        <div class="social-icon">📷</div>
+                        <div class="social-icon">🐦</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                <div class="feedback-form" id="feedback">
+                    <h3>Send Us Feedback</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Your Name *</label>
+                            <input type="text" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message *</label>
+                            <textarea placeholder="Write your message or feedback here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Jigyansh Choice Center</h4>
+                    <p>Your trusted partner for quality stationery and thoughtful gifts. We are committed to providing the best products at affordable prices with excellent customer service.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#products">Products</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Product Categories</h4>
+                    <a href="#categories">Books & Notebooks</a>
+                    <a href="#categories">Writing Instruments</a>
+                    <a href="#categories">Gift Items</a>
+                    <a href="#categories">Art Supplies</a>
+                    <a href="#categories">Office Supplies</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ info@jigyanshchoice.com</p>
+                    <p>📍 Shop No. 15, Main Market Road<br>City Center, Mumbai - 400001</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jigyansh Choice Center. All Rights Reserved. | Designed with ❤️ for Students & Professionals</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
